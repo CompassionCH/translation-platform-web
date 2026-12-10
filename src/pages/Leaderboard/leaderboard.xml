@@ -66,39 +66,55 @@
                         </div>
                     </div>
 
-                    <!-- Users without any point see an encouraging message instead of a rank and of the competitors -->
+                    <!-- Users without any point see a message instead of their rank, above the competitors -->
                     <div
                             t-if="state.ranking.myRank === false"
-                            class="bg-white border border-slate-200 rounded-sm py-16 px-6 text-center shadow-lg mb-10"
+                            class="join-ranking bg-white border border-slate-200 rounded-sm shadow-sm px-5 py-4 mb-5 text-center"
                     >
-                        <p class="text-slate-600" t-esc="joinRankingText(state.ranking.leaderboard)" />
+                        <p class="text-slate-600" t-esc="joinRankingText(state.ranking.leaderboard, state.now)" />
                     </div>
 
-                    <t t-else="">
-                        <div class="my-position bg-white border border-slate-200 rounded-sm shadow-sm px-5 py-4 mb-5 text-center">
-                            <p class="text-slate-700" t-esc="myPositionText(state.ranking.leaderboard, state.ranking.myRank, state.ranking.participantCount)" />
+                    <div t-else="" class="my-position bg-white border border-slate-200 rounded-sm shadow-sm px-5 py-4 mb-5 text-center">
+                        <p class="text-slate-700" t-esc="myPositionText(state.ranking.leaderboard, state.ranking.myRank, state.ranking.participantCount)" />
+                    </div>
+
+                    <div
+                            t-if="state.ranking.top.length or state.ranking.around.length or state.ranking.notRanked.length"
+                            class="ranking-list bg-white border border-slate-200 rounded-sm shadow-sm overflow-hidden mb-10"
+                    >
+                        <t t-foreach="state.ranking.top" t-as="entry" t-key="'top-' + entry.rank">
+                            <RankingRow entry="entry" anonymous="isAnonymous" />
+                        </t>
+
+                        <div t-if="state.ranking.showSeparator" class="flex items-center justify-center py-1 bg-slate-50 border-b border-slate-100 text-slate-400 tracking-widest">
+                            ···
                         </div>
 
-                        <div class="ranking-list bg-white border border-slate-200 rounded-sm shadow-sm overflow-hidden mb-10">
-                            <t t-foreach="state.ranking.top" t-as="entry" t-key="'top-' + entry.rank">
-                                <RankingRow entry="entry" anonymous="isAnonymous" />
-                            </t>
+                        <t t-foreach="state.ranking.around" t-as="entry" t-key="'around-' + entry.rank">
+                            <RankingRow entry="entry" anonymous="isAnonymous" />
+                        </t>
 
-                            <div t-if="state.ranking.showSeparator" class="flex items-center justify-center py-1 bg-slate-50 border-b border-slate-100 text-slate-400 tracking-widest">
-                                ···
-                            </div>
-
-                            <t t-foreach="state.ranking.around" t-as="entry" t-key="'around-' + entry.rank">
-                                <RankingRow entry="entry" anonymous="isAnonymous" />
-                            </t>
-
-                            <t t-foreach="state.ranking.notRanked" t-as="entry" t-key="'not-ranked-' + entry_index">
-                                <RankingRow entry="entry" anonymous="isAnonymous" />
-                            </t>
-                        </div>
-                    </t>
+                        <t t-foreach="state.ranking.notRanked" t-as="entry" t-key="'not-ranked-' + entry_index">
+                            <RankingRow entry="entry" anonymous="isAnonymous" />
+                        </t>
+                    </div>
 
                 </t>
+
+                <div
+                        t-elif="state.rankingError and !state.rankingLoading"
+                        class="ranking-error bg-white border border-slate-200 rounded-sm py-12 px-6 text-center shadow-sm mb-10"
+                >
+                    <!-- The ranking of the selected tab could not be loaded -->
+                    <p class="text-slate-600 mb-4">
+                        Unable to load this ranking.
+                    </p>
+                    <div class="flex justify-center">
+                        <Button size="'sm'" level="'secondary'" icon="'rotate-left'" onClick="() => this.select(state.selectedId)">
+                            Try again
+                        </Button>
+                    </div>
+                </div>
             </div>
 
         </t>

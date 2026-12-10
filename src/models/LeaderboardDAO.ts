@@ -126,7 +126,7 @@ function cleanPosition(position: RawPosition | false): LeaderboardPosition | fal
 }
 
 /**
- * Leaderboards are computed and cached by the backend. The frontend only
+ * Rankings are computed by the backend on each request. The frontend only
  * displays what it receives: it never sorts entries nor computes ranks.
  */
 const LeaderboardDAO = {

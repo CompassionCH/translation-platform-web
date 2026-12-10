@@ -43,7 +43,10 @@ export function leaderboardName(leaderboard: NamedLeaderboard): string {
 
   const start = parseOdooDatetime(leaderboard.startAt);
   if (leaderboard.type === 'monthly') {
-    return start.toLocaleDateString(locale(), { timeZone: LEADERBOARD_TIME_ZONE, month: 'long', year: 'numeric' });
+    // French and German write month names in lowercase inside a sentence ("décembre 2026"),
+    // but this one starts a heading
+    const month = start.toLocaleDateString(locale(), { timeZone: LEADERBOARD_TIME_ZONE, month: 'long', year: 'numeric' });
+    return month.charAt(0).toLocaleUpperCase(locale()) + month.slice(1);
   }
   return format(_('Week of {date}'), { date: formatDate(leaderboard.startAt) });
 }
@@ -57,14 +60,23 @@ export function tabLabel(leaderboard: NamedLeaderboard): string {
 }
 
 /**
+ * Whether the period has ended: once closing or final, a new translation no longer counts.
+ * The end date is checked too, as the backend may still say "live" for a few minutes after the end.
+ */
+export function isPeriodOver(leaderboard: Leaderboard, now: number): boolean {
+  return leaderboard.state === 'closing'
+    || leaderboard.state === 'final'
+    || parseOdooDatetime(leaderboard.endAt).getTime() <= now;
+}
+
+/**
  * "Time remaining" while the period runs, then the closing / final state
  */
 export function periodStatus(leaderboard: Leaderboard, now: number): string {
   if (leaderboard.state === 'final') return _('Final results');
-  if (leaderboard.state === 'closing') return _('Results being finalized');
+  if (isPeriodOver(leaderboard, now)) return _('Results being finalized');
 
   const remaining = parseOdooDatetime(leaderboard.endAt).getTime() - now;
-  if (remaining <= 0) return _('Results being finalized');
   if (remaining >= 2 * DAY) return format(_('{n} days left'), { n: Math.floor(remaining / DAY) });
   if (remaining >= 2 * HOUR) return format(_('{n} hours left'), { n: Math.floor(remaining / HOUR) });
   return _('Less than 2 hours left');
@@ -83,9 +95,20 @@ export function myPositionText(leaderboard: Leaderboard, rank: number, total: nu
 }
 
 /**
- * Encouraging message displayed instead of a rank to users without any point
+ * Unit displayed after a score: "1 pt", "2 pts"
  */
-export function joinRankingText(leaderboard: Leaderboard): string {
+export function pointsLabel(score: number): string {
+  return score === 1 ? _('pt') : _('pts');
+}
+
+/**
+ * Message displayed instead of a rank to users without any point. Once the period
+ * is over, a new letter no longer counts, so there is nothing to encourage.
+ */
+export function joinRankingText(leaderboard: Leaderboard, now: number): string {
+  if (leaderboard.state === 'final') return _('This period is over.');
+  if (isPeriodOver(leaderboard, now)) return _('This period is over. Results are being finalized.');
+
   switch (leaderboard.type) {
     case 'weekly': return _('Translate your first letter this week to join the ranking');
     case 'monthly': return _('Translate your first letter this month to join the ranking');

@@ -28,6 +28,8 @@ type State = {
   ranking?: LeaderboardRanking;
   loading: boolean;
   rankingLoading: boolean;
+  // The ranking of the selected tab could not be loaded
+  rankingError: boolean;
   rulesModal: boolean;
   now: number;
 };
@@ -57,6 +59,7 @@ class Leaderboard extends Component {
     ranking: undefined,
     loading: true,
     rankingLoading: false,
+    rankingError: false,
     rulesModal: false,
     now: Date.now(),
   });
@@ -102,19 +105,22 @@ class Leaderboard extends Component {
     const requestId = ++this.lastRequestId;
     this.state.selectedId = leaderboardId;
     this.state.rankingLoading = true;
+    this.state.rankingError = false;
 
+    // OdooAPI.execute_kw already catches RPC errors and returns undefined,
+    // so a failed request usually shows up as a missing ranking
+    let ranking: LeaderboardRanking | undefined;
     try {
-      const ranking = await models.leaderboards.standings(leaderboardId);
-      if (requestId === this.lastRequestId) {
-        this.state.ranking = ranking;
-        this.state.now = Date.now();
-      }
+      ranking = await models.leaderboards.standings(leaderboardId);
     } catch (e) {
       console.error('Unable to load leaderboard ranking', e);
-    } finally {
-      if (requestId === this.lastRequestId) {
-        this.state.rankingLoading = false;
-      }
+    }
+
+    if (requestId === this.lastRequestId) {
+      this.state.ranking = ranking;
+      this.state.rankingError = !ranking;
+      this.state.now = Date.now();
+      this.state.rankingLoading = false;
     }
   }
 

@@ -1,5 +1,6 @@
 import { Component, xml } from "@odoo/owl";
 import _ from "../../i18n";
+import { pointsLabel } from "./utils";
 
 /**
  * One line of the leaderboard. Ranks and names come from the API as-is
@@ -22,7 +23,7 @@ class RankingRow extends Component {
       </div>
       <div t-if="props.entry.rank !== false" class="text-right text-slate-700">
         <span class="text-lg" t-esc="props.entry.score" />
-        <span class="text-xs text-slate-400 ml-1">pts</span>
+        <span class="text-xs text-slate-400 ml-1" t-esc="pointsLabel(props.entry.score)" />
       </div>
     </div>
   `;
@@ -35,6 +36,7 @@ class RankingRow extends Component {
   };
 
   _ = _;
+  pointsLabel = pointsLabel;
 
   get medalClass() {
     switch (this.props.entry.rank) {

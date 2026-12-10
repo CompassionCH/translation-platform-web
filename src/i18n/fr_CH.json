@@ -331,5 +331,10 @@
     "Public": "Public",
     "Anonymous": "Anonyme",
     "Anonymous: other translators see \"Anonymous translator\" instead of your name. You keep your rank and your score.": "Anonyme : les autres traducteurs voient « Traducteur anonyme » au lieu de ton nom. Tu gardes ton rang et ton score.",
-    "Your leaderboard visibility has been updated": "Ta visibilité dans le classement a été mise à jour"
+    "Your leaderboard visibility has been updated": "Ta visibilité dans le classement a été mise à jour",
+    "pt": "pt",
+    "This period is over.": "Cette période est terminée.",
+    "This period is over. Results are being finalized.": "Cette période est terminée. Les résultats sont en cours de finalisation.",
+    "Unable to load this ranking.": "Impossible de charger ce classement.",
+    "Try again": "Réessayer"
 }
