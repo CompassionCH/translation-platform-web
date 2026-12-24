@@ -24,6 +24,8 @@ export type TranslatorBadge = {
   is_finished: boolean;
 };
 
+export type UnlockedBadge = Pick<TranslatorBadge, 'id' | 'name' | 'description' | 'icon_url'>;
+
 export type BadgeCategory = {
   category: string;
   badges: TranslatorBadge[];
@@ -86,6 +88,13 @@ type TranslatorDAOApi = {
    * Returns the badges of the currently authenticated user, grouped by category
    */
   myBadges(): Promise<BadgeCategory[] | undefined>;
+
+  /**
+   * Returns the badges unlocked by the currently authenticated user that were not
+   * returned yet. The backend returns each badge only once, so the caller must show
+   * them. This is a background request: it returns an empty list when it fails.
+   */
+  claimNewBadges(): Promise<UnlockedBadge[]>;
 };
 
 const TranslatorDAO: BaseDAO<Translator> & TranslatorDAOApi = {
@@ -154,6 +163,12 @@ const TranslatorDAO: BaseDAO<Translator> & TranslatorDAOApi = {
    */
   async myBadges() {
     return await OdooAPI.execute_kw<BadgeCategory[]>('translation.user', 'get_my_badges', []);
+  },
+
+  async claimNewBadges() {
+    const badges = await OdooAPI.executeWithOptions_kw<UnlockedBadge[]>(
+      'translation.user', 'claim_new_badges', { silent: true }, []);
+    return badges || [];
   },
 
   cleanTranslator(data: Translator | undefined): Translator | undefined {

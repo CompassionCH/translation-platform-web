@@ -11,6 +11,16 @@ const notyf = new Notyf({
   
   // Show it 5 seconds 
   duration: 5000,
+
+  types: [
+    {
+      type: 'badge',
+      background: 'white',
+      className: 'notyf-badge', // the other colors are in style.css
+      duration: 8000,
+      dismissible: true,
+    },
+  ],
 });
 
 export default notyf;

@@ -2,6 +2,7 @@ import { Component, onMounted, useEffect, useState } from "@odoo/owl";
 import template from './letterEdit.xml';
 import { Letter, models } from "../../models";
 import notyf from "../../notifications";
+import { notifyNewBadges } from "../../badgeNotifications";
 import LetterViewer from "../../components/LetterViewer";
 import Button from '../../components/Button';
 import SignalProblem from "../../components/SignalProblem";
@@ -103,6 +104,7 @@ class LetterEdit extends Component {
     } else {
       this.state.internalLoading = false;
       this.state.letterSubmitted = true;
+      notifyNewBadges();
     }
   }
 
