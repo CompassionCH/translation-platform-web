@@ -34,6 +34,11 @@ type AuthTokens = {
 type ExecuteKwOptions = {
   password?: string;
   refreshIfExpired?: boolean;
+  /**
+   * For background requests the user did not ask for: a failure neither shows
+   * an error nor logs the user out, the request just returns undefined.
+   */
+  silent?: boolean;
 }
 
 // Declare the XML-RPC client
@@ -167,6 +172,10 @@ const OdooAPI = {
           await refreshAccessToken();
         }
         catch (e) {
+          if (options.silent) {
+            console.warn(`Background request ${model}.${method} failed: `, e);
+            return;
+          }
           clearStoreCache();
           throw e;
         }
@@ -193,6 +202,11 @@ const OdooAPI = {
 
       return response as any as T;
     } catch (e: any) {
+
+      if (options.silent) {
+        console.warn(`Background request ${model}.${method} failed: `, e);
+        return;
+      }
 
       if (
           e.code === RPC_FAULT_CODE_ACCESS_ERROR ||

@@ -1,6 +1,7 @@
 import Shepherd from "shepherd.js";
 import { Guard, Route } from "./components/Router/Router";
 import { getCurrentTranslator } from "./hooks/useCurrentTranslator";
+import { notifyNewBadges } from "./badgeNotifications";
 import _ from "./i18n";
 import t_ from "./i18n";
 import notyf from "./notifications";
@@ -111,6 +112,14 @@ const guards: Guard[] = [
   async () => {
     if (Shepherd.activeTour) {
       Shepherd.activeTour.cancel();
+    }
+  },
+
+  // Guard to show the badges unlocked since the last page, e.g. when a letter was
+  // approved in the meantime. Not awaited, so that it never delays the navigation.
+  async (_, to) => {
+    if (to !== 'Logout') {
+      notifyNewBadges();
     }
   },
 ];

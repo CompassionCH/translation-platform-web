@@ -1,4 +1,4 @@
-import { Component, useState } from '@odoo/owl';
+import { Component, onMounted, onWillDestroy, useState } from '@odoo/owl';
 import template from './layout.xml';
 import Router, { navigateTo } from '../../components/Router/Router';
 import RouterView from '../../components/Router/RouterView';
@@ -10,6 +10,7 @@ import Menu from './Menu';
 import _ from '../../i18n';
 import { ConfirmModal } from '../../hooks/useAlerts';
 import { STORE_VERSION } from "../../constants";
+import { notifyNewBadges } from '../../badgeNotifications';
 
 /**
  * The Layout component is the root component of the application.
@@ -43,6 +44,10 @@ export default class Layout extends Component {
 
   setup() {
     this.checkStore();
+
+    // Show the badges unlocked while the user was in another tab
+    onMounted(() => document.addEventListener('visibilitychange', notifyNewBadges));
+    onWillDestroy(() => document.removeEventListener('visibilitychange', notifyNewBadges));
   }
 
   checkStore() {

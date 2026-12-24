@@ -336,5 +336,7 @@
     "This period is over.": "Dieser Zeitraum ist beendet.",
     "This period is over. Results are being finalized.": "Dieser Zeitraum ist beendet. Die Ergebnisse werden gerade finalisiert.",
     "Unable to load this ranking.": "Diese Rangliste konnte nicht geladen werden.",
-    "Try again": "Erneut versuchen"
+    "Try again": "Erneut versuchen",
+    "New badge unlocked: {name}": "Neues Abzeichen freigeschaltet: {name}",
+    "{count} new badges unlocked": "{count} neue Abzeichen freigeschaltet"
 }

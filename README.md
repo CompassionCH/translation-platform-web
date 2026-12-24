@@ -91,6 +91,7 @@ The code is divided in the following directories and "main" files:
 - `/src/main.ts` is the entry point, it loads Owl and mounts the layout component
 - `/src/icons.ts` lists and loads the various icons from FontAwesome
 - `/src/notifications.ts` defines a notification object based on [Notyf](https://github.com/caroso1222/notyf) to display small notifications to the user
+- `/src/badgeNotifications.ts` shows a notification for each badge the translator unlocked
 - `/src/routes.ts` declares the various routes and navigation guards of the application
 - `/src/store.ts` defines the central store
 - `/public` contains the various static files such as pictures

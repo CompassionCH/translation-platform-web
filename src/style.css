@@ -41,6 +41,37 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23adb2b9' fill-opacity='0.7' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* notification of an unlocked badge, see notifications.ts */
+.notyf-badge {
+  @apply cursor-pointer text-compassion text-sm font-medium;
+  @apply border-0 border-l-4 border-solid border-compassion;
+}
+
+/* Wide enough for "Neues Abzeichen freigeschaltet:" to fit on one line. On smaller
+   screens, Notyf shows the notifications on the full width. */
+@media (min-width: 481px) {
+  .notyf-badge {
+    max-width: 340px;
+  }
+}
+
+.notyf-badge .notyf__dismiss-btn {
+  @apply bg-transparent opacity-60;
+}
+
+.notyf-badge .notyf__dismiss-btn:hover {
+  @apply bg-slate-100 opacity-100;
+}
+
+.notyf-badge .notyf__dismiss-btn::before,
+.notyf-badge .notyf__dismiss-btn::after {
+  @apply bg-compassion;
+}
+
+.notyf-badge .notyf__icon {
+  @apply w-auto shrink-0 text-3xl;
+}
+
 /* shepherd */
 .shepherd-element {
   @apply p-5;
